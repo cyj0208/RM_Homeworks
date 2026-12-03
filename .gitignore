@@ -1,0 +1,33 @@
+# Keil MDK 编译产物
+*.o
+*.d
+*.crf
+*.axf
+*.hex
+*.bin
+*.map
+*.lst
+*.lnp
+*.dep
+*.htm
+*.iex
+*.sct
+*.__i
+*.uvguix.*
+
+# CubeMX / 其他临时文件
+.mxproject
+EventRecorderStub.scvd
+JLinkLog.txt
+*.bak
+.DS_Store
+Thumbs.db
+
+# 体积大且用不到的 CMSIS 目录
+**/Drivers/CMSIS/Lib/
+**/Drivers/CMSIS/DSP/
+**/Drivers/CMSIS/NN/
+**/Drivers/CMSIS/RTOS/
+**/Drivers/CMSIS/RTOS2/
+**/Drivers/CMSIS/Core_A/
+**/Drivers/CMSIS/docs/
