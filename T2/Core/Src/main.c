@@ -97,8 +97,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart,uint16_t Size)//空闲
 			line[0][line1]=rx[line1];
 			line1++;
 		}
-		//line[0][line1]='\0';//可使用与string相关函数时判断末尾，但是本次没使用，留着也没关系
-		
+
 		uint16_t line2=0;
 		uint16_t m=line1+1;//实际已读取到的长度
 		while (rx[m]!='\n'&&m<Size&&line2<=32)//获得第二行长度
@@ -107,7 +106,6 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart,uint16_t Size)//空闲
 			m++;
 			line2++;
 		}
-		//line[1][line2]='\0';		
 		find_piece(line,line1,line2);
 		
 		HAL_UARTEx_ReceiveToIdle_DMA (&huart1,rx,sizeof(rx));
