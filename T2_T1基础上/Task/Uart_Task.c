@@ -1,0 +1,52 @@
+#include <Uart_Task.h>
+#include "FreeRTOS.h"
+#include "task.h"
+#include "main.h"
+#include "cmsis_os.h"
+#include "adc.h"
+#include "dma.h"
+#include "tim.h"
+#include "usart.h"
+#include "gpio.h"
+#include "CRCs.h"
+
+uint8_t tx_buf[1];
+uint8_t rx_buf[3];
+
+extern osThreadId_t UartTaskHandle;
+extern osMessageQueueId_t UartQueueHandle;
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)//接收定长数据
+{
+	if(huart->Instance == USART1)
+	{
+		osMessageQueuePut(UartQueueHandle,rx_buf,0,0);	 //超时时间必须为0，在中断中阻塞不能等待，否则会被卡死在中断中
+		HAL_UART_Receive_DMA(&huart1,rx_buf,sizeof(rx_buf));
+	}
+}
+
+void uart_task(void *argument)
+{
+	while(1)
+	{
+		uint8_t message[3];
+		if(osMessageQueueGet(UartQueueHandle,message,0,osWaitForever)==osOK)//有数据传过来才有意义，永久等待，没数据时就睡
+		{
+			osMutexAcquire(cmdMutexHandle,osWaitForever);
+			uint8_t flag = g_cmd.flag;
+			osMutexRelease(cmdMutexHandle);
+
+			if (flag == 3 && CRC08_Verify(message, 3) && message[0] == 0xA5)
+			{
+				osMutexAcquire(cmdMutexHandle,osWaitForever);
+				g_cmd.uart_angle = message[1];
+				osMutexRelease(cmdMutexHandle);
+
+				tx_buf[0] = message[1];
+
+				HAL_UART_Transmit(&huart1, tx_buf, 1, HAL_MAX_DELAY);
+			}
+		}
+		
+	}
+}
