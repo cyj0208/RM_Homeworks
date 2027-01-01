@@ -19,8 +19,8 @@ extern osMessageQueueId_t KeyQueueHandle;
 extern osMutexId_t dataMutexHandle;
 extern osMessageQueueId_t UartQueueHandle;
 
-uint8_t count;
-_Bool can_recv;
+
+
 void main_menu(uint8_t cursor)
 {
     OLED_NewFrame();
@@ -139,7 +139,7 @@ uint8_t mode3_TimeCountdown_uartTransmit(void)
 }
 
 
-oledcmd oled = {1, 1,0,0,0};
+oledcmd oled = {1, 1,0,0};
 
 void oled_Task(void *argument)
 {

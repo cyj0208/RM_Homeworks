@@ -31,7 +31,7 @@ void can_filter_init(void) // 规定本单片机接收的can的StdID为0x... ，
     can_filter_st.FilterScale = CAN_FILTERSCALE_32BIT; // 32位的滤波器
     can_filter_st.FilterIdHigh = (0x102 << 5);         // stdid_h 要放在最高位，即31-21，由于本身位于26-16(已经在高16位了)，因此要左移5位
     can_filter_st.FilterIdLow = 0x0000;                // 15-3：扩展ID EXID; 2:IDE 0标准帧 1扩展帧 ; 1:RTR 0数据帧 1遥控帧 ; 0:无
-    can_filter_st.FilterMaskIdHigh = (0x700 << 5);     // 0x7FF：stdid的11位全都要检查；0x700:只检查高3位。   由于被移到了31-21，那么掩码也要移动
+    can_filter_st.FilterMaskIdHigh = (0x7FF << 5);     // 0x7FF：stdid的11位全都要检查；0x700:只检查高3位。   由于被移到了31-21，那么掩码也要移动
     can_filter_st.FilterMaskIdLow = 0x0006;            // 只看标准IDE帧(第三位)、数据帧RTR(第二位) 0000 0000 0000 0110
     can_filter_st.FilterBank = 0;
     can_filter_st.FilterFIFOAssignment = CAN_RX_FIFO0;

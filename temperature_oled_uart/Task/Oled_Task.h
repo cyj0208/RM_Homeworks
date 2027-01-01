@@ -27,6 +27,15 @@
 
 
 */
+void main_menu(uint8_t cursor);
+void mode1_showtemp(float temp);
+void mode1_showstop(float temp);
+void mode2_menu(uint8_t cursor);
+uint8_t mode2_write(float temp);
+void mode2_read(uint8_t count); // 仅作为调试，成功后几乎直接读取完成
+void mode2_show_savetemp(float recv_temp[]);
+uint8_t mode3_TimeCountdown_uartTransmit(void);
+
 
 typedef struct
 {
@@ -34,7 +43,7 @@ typedef struct
     uint8_t cursor;     //光标
     uint8_t TimeCountdown;
     uint32_t lasttime;
-    _Bool can_send;
+
 }oledcmd;
 
 extern oledcmd oled;

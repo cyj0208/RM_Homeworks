@@ -8,10 +8,9 @@
 #include "gpio.h"
 extern osThreadId_t Flash_TaskHandle;
 extern osMessageQueueId_t canQueueHandle;
-extern _Bool send;
 uint8_t save_count =0 ;//记录存储的第几个数据0-4
 
-float rx_buf;
+float rx_buf;	// 获得从上板接收到的放入队列中的温度
 uint8_t savedata(uint8_t pageProg[], uint8_t count) // 将数据放入闪存中，即write        //由于函数中有等待，不能放在中断里！！！！！
 {								  // 因为串口优先级大于systick，HAL_GetTick的返回值一直不会改变，HAL_Delay就一直在死循环，所以会直接卡住，导致写不进去值
 	uint8_t writeEnableCmd[] = {0x06};

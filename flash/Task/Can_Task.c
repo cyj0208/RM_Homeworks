@@ -14,12 +14,13 @@ extern osMessageQueueId_t canQueueHandle;
 uint32_t can_mailbox;
 _Bool send = 0;
 float tx_buf[1];
-float read_temp;
 
 int led_run=0;
+
 uint8_t rx_data[8];  // HAL 接收函数每次都会往我给的地址里写满8个字节，哪怕这帧只有4个有效字节(由上板发送的DLC长度决定)
 					 // 用有8个格子各个1个字节的的数组来接收8个字节,若只用4个，那么剩下的4个字节会直接给到临近的save_count导致直接溢出
-float temp;          // 保存从温度帧中取出的温度
+float temp;          // 保存从上板接收到的温度帧中的温度
+float read_temp;     // 读取从flash中读取到的温度，用于发送给上板
 CAN_RxHeaderTypeDef rx_header;
 void can_filter_init(void)//规定本单片机接收的can的StdID为0x... ，根据掩码的规定比较掩码为1的地方对不对，对的就放行，其他的被滤掉
 {
